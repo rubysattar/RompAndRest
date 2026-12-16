@@ -1,0 +1,41 @@
+{%- assign current = page.url | remove_first: "/" -%}
+{%- if current == "" -%}{%- assign current = "index.html" -%}{%- endif -%}
+{%- if page.layout == "post" -%}{%- assign current = "blog.html" -%}{%- endif -%}
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container position-relative d-flex align-items-center">
+
+      <a href="{{ '/index.html' | relative_url }}" class="logo d-flex align-items-center me-auto">
+        <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="{{ site.title }} logo">
+        <h1 class="sitename">{{ site.title }}</h1><span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+        {%- for item in site.data.navigation %}
+          {%- assign active = false -%}
+          {%- if item.url == current -%}{%- assign active = true -%}{%- endif -%}
+          {%- for child in item.children -%}
+            {%- if child.url == current -%}{%- assign active = true -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if item.children %}
+          <li class="dropdown"><a href="{{ item.url | prepend: '/' | relative_url }}"{% if active %} class="active"{% endif %}><span>{{ item.title }}</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+            {%- for child in item.children %}
+              <li><a href="{{ child.url | prepend: '/' | relative_url }}"{% if child.url == current %} class="active"{% endif %}>{{ child.title }}</a></li>
+            {%- endfor %}
+            </ul>
+          </li>
+          {%- else %}
+          <li><a href="{{ item.url | prepend: '/' | relative_url }}"{% if active %} class="active"{% endif %}>{{ item.title }}</a></li>
+          {%- endif -%}
+        {%- endfor %}
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        {%- include social-links.html %}
+      </div>
+
+    </div>
+  </header>

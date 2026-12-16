@@ -1,0 +1,50 @@
+# ------------------------------------------------------------------
+# Romp & Rest — site settings
+# Edit the values below to update them on every page at once.
+# GitHub Pages rebuilds the site automatically when this file changes.
+# ------------------------------------------------------------------
+
+title: Romp & Rest
+description: >-
+  Kids' interior design in Oviedo, FL. Nurseries, bedrooms and play spaces
+  designed by a former teacher to support how children learn and grow.
+url: https://rompandrest.com
+
+# Contact details (footer + contact page)
+location: Oviedo, FL, US
+email: info@rompandrest.com
+phone: ""          # leave blank to hide the phone number everywhere
+
+# Social links — leave a value blank to hide that icon
+social:
+  instagram: ""
+  linkedin: "https://www.linkedin.com/company/rompandrest/"
+  facebook: ""
+
+# Contact form: paste a Formspree (https://formspree.io) or similar form
+# endpoint URL here to turn the form on. While blank, the contact page
+# shows an email button instead of a form.
+contact_form_endpoint: ""
+
+# The free BootstrapMade template license requires a credit link in the
+# footer. Set to false only if you buy the template's paid license.
+show_template_credit: true
+
+# Blog
+blog_author: Ruby Romeu      # shown on posts that don't name an author
+permalink: /blog/:title/     # post addresses, e.g. rompandrest.com/blog/my-post/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# Build settings
+exclude:
+  - Readme.txt
+  - assets/scss
+  - assets/vendor/bootstrap/css/prb.txt
+  - forms          # old PHP form handlers (GitHub Pages cannot run PHP)
+  - README.md
+  - .pages.yml

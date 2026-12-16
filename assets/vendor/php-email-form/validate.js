@@ -53,7 +53,7 @@
     fetch(action, {
       method: 'POST',
       body: formData,
-      headers: {'X-Requested-With': 'XMLHttpRequest'}
+      headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'}
     })
     .then(response => {
       if( response.ok ) {
@@ -64,7 +64,8 @@
     })
     .then(data => {
       thisForm.querySelector('.loading').classList.remove('d-block');
-      if (data.trim() == 'OK') {
+      // Romp & Rest: hosted form services (e.g. Formspree) reply with JSON instead of 'OK'
+      if (data.trim() == 'OK' || data.trim().startsWith('{')) {
         thisForm.querySelector('.sent-message').classList.add('d-block');
         thisForm.reset(); 
       } else {

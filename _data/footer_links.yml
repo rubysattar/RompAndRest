@@ -1,0 +1,11 @@
+# "Useful Links" column in the footer.
+- title: Home
+  url: index.html
+- title: About us
+  url: about.html
+- title: Services
+  url: services.html
+- title: Portfolio
+  url: portfolio.html
+- title: Contact
+  url: contact.html
