@@ -32,13 +32,13 @@ show_template_credit: true
 
 # Blog
 blog_author: Ruby Romeu      # shown on posts that don't name an author
-permalink: /blog/:title/     # post addresses, e.g. rompandrest.com/blog/my-post/
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+      permalink: /blog/:title/   # post addresses, e.g. rompandrest.com/blog/my-post/
 
 # Build settings
 exclude:
