@@ -32,7 +32,7 @@
           <h4>Services</h4>
           <ul>
           {%- for service in site.data.services %}
-            <li><a href="{{ '/services.html' | relative_url }}">{{ service.title }}</a></li>
+            <li><a href="{{ '/services.html' | relative_url }}#{{ service.title | slugify }}">{{ service.title }}</a></li>
           {%- endfor %}
           </ul>
         </div>
