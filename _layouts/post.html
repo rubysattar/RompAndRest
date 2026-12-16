@@ -1,0 +1,90 @@
+---
+layout: default
+body_class: blog-details-page
+---
+{%- comment -%} Layout for a single blog post. Posts live in _posts/ (edit them in Pages CMS). {%- endcomment -%}
+    <!-- Page Title -->
+    <div class="page-title accent-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Blog</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{{ '/index.html' | relative_url }}">Home</a></li>
+            <li><a href="{{ '/blog.html' | relative_url }}">Blog</a></li>
+            <li class="current">{{ page.title }}</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <div class="container">
+      <div class="row">
+
+        <div class="col-lg-8">
+
+          <section id="blog-details" class="blog-details section">
+            <div class="container">
+
+              <article class="article">
+
+                {%- if page.image %}
+                <div class="post-img">
+                  <img src="{{ page.image | prepend: '/' | replace: '//', '/' | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" class="img-fluid">
+                </div>
+                {%- endif %}
+
+                <h2 class="title">{{ page.title }}</h2>
+
+                <div class="meta-top">
+                  <ul>
+                    <li class="d-flex align-items-center"><i class="bi bi-person"></i> <span>{{ page.author | default: site.blog_author }}</span></li>
+                    <li class="d-flex align-items-center"><i class="bi bi-clock"></i> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></li>
+                  </ul>
+                </div><!-- End meta top -->
+
+                <div class="content">
+{{ content }}
+                </div><!-- End post content -->
+
+                {%- if page.category %}
+                <div class="meta-bottom">
+                  <i class="bi bi-folder"></i>
+                  <ul class="cats">
+                    <li>{{ page.category }}</li>
+                  </ul>
+                </div><!-- End meta bottom -->
+                {%- endif %}
+
+              </article>
+
+            </div>
+          </section><!-- /Blog Details Section -->
+
+        </div>
+
+        <div class="col-lg-4 sidebar">
+          <div class="widgets-container">
+
+            <!-- Recent Posts Widget -->
+            <div class="recent-posts-widget widget-item">
+              <h3 class="widget-title">Recent Posts</h3>
+              {%- for post in site.posts limit: 5 %}
+              <div class="post-item">
+                <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+              </div><!-- End recent post item-->
+              {%- endfor %}
+            </div><!--/Recent Posts Widget -->
+
+            <!-- Contact Widget -->
+            <div class="widget-item">
+              <h3 class="widget-title">Planning a room?</h3>
+              <p>We'd love to hear about your space.</p>
+              <a href="{{ '/contact.html' | relative_url }}">Get in touch <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>

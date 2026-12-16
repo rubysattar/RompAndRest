@@ -1,0 +1,112 @@
+# Pages CMS settings (https://pagescms.org)
+# Gives the site a visual editor at app.pagescms.org for writing blog posts.
+
+media:
+  - name: blog
+    label: Blog images
+    input: assets/img/blog
+    output: /assets/img/blog
+  - name: portfolio
+    label: Portfolio images
+    input: assets/img/masonry-portfolio
+    output: /assets/img/masonry-portfolio
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: published
+        label: Published
+        description: Leave off to save as a draft that doesn't appear on the site.
+        type: boolean
+        default: false
+      - name: category
+        label: Category
+        type: string
+      - name: image
+        label: Cover image
+        type: image
+        options:
+          media: blog
+      - name: image_alt
+        label: Cover image description
+        description: A short description of the photo, for screen readers and Google.
+        type: string
+      - name: excerpt
+        label: Summary
+        description: One or two sentences shown on the blog list page.
+        type: text
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: services
+    label: Services
+    type: file
+    path: _data/services.yml
+    list: true
+    fields:
+      - name: title
+        type: string
+      - name: summary
+        type: text
+      - name: icon
+        type: string
+        description: Bootstrap Icons name, e.g. bi-easel (https://icons.getbootstrap.com)
+      - name: color
+        type: select
+        options:
+          values: [cyan, orange, teal, red, indigo, pink]
+      - name: blob
+        type: string
+        hidden: true
+
+  - name: portfolio
+    label: Portfolio
+    type: file
+    path: _data/portfolio.yml
+    fields:
+      - name: categories
+        label: Filter categories
+        type: object
+        list: true
+        fields:
+          - name: key
+            type: string
+          - name: label
+            type: string
+      - name: items
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: category
+            type: string
+            description: Must match a filter category key (spaces or creations)
+          - name: image
+            type: image
+            options:
+              media: portfolio
+          - name: alt
+            label: Image description
+            type: string

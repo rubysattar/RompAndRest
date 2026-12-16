@@ -9,7 +9,7 @@
                 </svg>
                 <i class="bi {{ service.icon }}"></i>
               </div>
-              <a href="service-details.html" class="stretched-link">
+              <a href="{{ '/service-details.html' | relative_url }}" class="stretched-link">
                 <h3>{{ service.title }}</h3>
               </a>
               <p>{{ service.summary }}</p>

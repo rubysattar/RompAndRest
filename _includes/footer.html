@@ -3,8 +3,8 @@
     <div class="container footer-top">
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
-            <img src="assets/img/logo-white.png" alt="{{ site.title }} logo">
+          <a href="{{ '/index.html' | relative_url }}" class="logo d-flex align-items-center">
+            <img src="{{ '/assets/img/logo-white.png' | relative_url }}" alt="{{ site.title }} logo">
             <span class="sitename">{{ site.title }}</span>
           </a>
           <div class="footer-contact pt-3">
@@ -23,7 +23,7 @@
           <h4>Useful Links</h4>
           <ul>
           {%- for link in site.data.footer_links %}
-            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            <li><a href="{{ link.url | prepend: '/' | relative_url }}">{{ link.title }}</a></li>
           {%- endfor %}
           </ul>
         </div>
@@ -32,7 +32,7 @@
           <h4>Services</h4>
           <ul>
           {%- for service in site.data.services %}
-            <li><a href="services.html">{{ service.title }}</a></li>
+            <li><a href="{{ '/services.html' | relative_url }}">{{ service.title }}</a></li>
           {%- endfor %}
           </ul>
         </div>
