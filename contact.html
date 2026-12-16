@@ -43,7 +43,7 @@ contact_form: true
                 </div>
               </div><!-- End Info Item -->
 
-              <a href="mailto:{{ site.email_link_to | default: site.email }}">
+              <a href="mailto:{{ site.email }}">
                 <div class="info-item d-flex">
                   <i class="bi bi-envelope flex-shrink-0"></i>
                   <div>
@@ -97,7 +97,7 @@ contact_form: true
             <div class="info">
               <h3>Tell us about your space</h3>
               <p>Send a quick note about the room, your timeline and your general location, and we'll get back to you to set up a consultation.</p>
-              <a class="btn btn-lg mt-2" style="background: var(--accent-color); color: var(--contrast-color);" href="mailto:{{ site.email_link_to | default: site.email }}?subject=Design%20inquiry">Email us</a>
+              <a class="btn btn-lg mt-2" style="background: var(--accent-color); color: var(--contrast-color);" href="mailto:{{ site.email }}?subject=Design%20inquiry">Email us</a>
             </div>
           {%- endif %}
           </div><!-- End Contact Form -->

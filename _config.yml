@@ -13,9 +13,6 @@ url: https://rompandrest.com
 # Contact details (footer + contact page)
 location: Oviedo, FL, US
 email: info@rompandrest.com
-# Where the "Email" link on the contact page actually sends mail.
-# Change this to info@rompandrest.com once that inbox is set up.
-email_link_to: rubysattar@gmail.com
 phone: ""          # leave blank to hide the phone number everywhere
 
 # Social links — leave a value blank to hide that icon
