@@ -1,0 +1,58 @@
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <img src="assets/img/logo-white.png" alt="{{ site.title }} logo">
+            <span class="sitename">{{ site.title }}</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>{{ site.location }}</p>
+            {%- if site.phone != "" %}
+            <p class="mt-3"><strong>Phone:</strong> <span>{{ site.phone }}</span></p>
+            {%- endif %}
+            <p><strong>Email:</strong> <span>{{ site.email }}</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            {%- include social-links.html %}
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+          {%- for link in site.data.footer_links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor %}
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Services</h4>
+          <ul>
+          {%- for service in site.data.services %}
+            <li><a href="services.html">{{ service.title }}</a></li>
+          {%- endfor %}
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© {{ site.time | date: "%Y" }} <strong class="px-1 sitename">{{ site.title }}</strong> <span>All Rights Reserved</span></p>
+      {%- if site.show_template_credit %}
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+      {%- endif %}
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>

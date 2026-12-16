@@ -1,0 +1,6 @@
+{%- comment -%} Renders an icon for each social link set in _config.yml. Pass class_prefix=true for the header style. {%- endcomment -%}
+{%- for link in site.social -%}
+  {%- if link[1] != "" %}
+        <a href="{{ link[1] }}" class="{{ link[0] }}" target="_blank" rel="noopener" aria-label="{{ link[0] | capitalize }}"><i class="bi bi-{{ link[0] }}"></i></a>
+  {%- endif -%}
+{%- endfor %}

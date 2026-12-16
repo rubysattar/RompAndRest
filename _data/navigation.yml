@@ -1,0 +1,21 @@
+# Main menu. Add, remove or reorder items here; every page updates.
+# "children" makes a dropdown under that item.
+- title: Home
+  url: index.html
+- title: About
+  url: about.html
+  children:
+    - title: Team
+      url: team.html
+    - title: Testimonials
+      url: testimonials.html
+- title: Services
+  url: services.html
+- title: Portfolio
+  url: portfolio.html
+- title: Pricing
+  url: pricing.html
+- title: Blog
+  url: blog.html
+- title: Contact
+  url: contact.html

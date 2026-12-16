@@ -1,0 +1,28 @@
+# Portfolio items shown on the home page and the Portfolio page.
+# To add a project: put the photo in assets/img/masonry-portfolio/ and add an entry.
+#   category: must match one of the "categories" keys below
+#   alt:      short description of the photo for screen readers and Google
+
+categories:
+  - key: spaces
+    label: Spaces
+  - key: creations
+    label: Custom Creations
+
+items:
+  - title: Kareem's Nursery
+    category: spaces
+    image: assets/img/masonry-portfolio/masonry-portfolio-1.jpg
+    alt: Finished nursery designed by Romp & Rest
+  - title: Handmade Airplane Mobile
+    category: creations
+    image: assets/img/masonry-portfolio/masonry-portfolio-2.jpg
+    alt: Handmade airplane mobile hanging over a crib
+  - title: Organized Play Space
+    category: spaces
+    image: assets/img/masonry-portfolio/masonry-portfolio-4.jpg
+    alt: Organized children's play space with storage
+  - title: Whimsical Fixtures
+    category: creations
+    image: assets/img/masonry-portfolio/masonry-portfolio-5.jpg
+    alt: Whimsical custom light fixtures in a child's room
