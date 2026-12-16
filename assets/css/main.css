@@ -2627,3 +2627,5 @@ section,
   color: color-mix(in srgb, var(--default-color), transparent 60%);
   font-size: 14px;
 }
+/* Keep linked service cards clear of the sticky header */
+.service-item { scroll-margin-top: 100px; }

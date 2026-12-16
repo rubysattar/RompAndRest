@@ -7,8 +7,9 @@
   children:
     - title: Team
       url: team.html
-    - title: Testimonials
-      url: testimonials.html
+    # Add back once there are real client quotes (also remove "published: false" in testimonials.html):
+    # - title: Testimonials
+    #   url: testimonials.html
 - title: Services
   url: services.html
 - title: Portfolio
