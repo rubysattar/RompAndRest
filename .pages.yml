@@ -2,10 +2,17 @@
 # Gives the site a visual editor at app.pagescms.org for writing blog posts.
 
 media:
-  - name: blog
-    label: Blog images
-    input: assets/img/blog
-    output: /assets/img/blog
+  # All site images. The blog cover picker and post editor browse this,
+  # so open the "unsplash" or "blog" folder inside it to pick or upload.
+  - name: images
+    label: All site images
+    input: assets/img
+    output: /assets/img
+  # Saved royalty-free photos for future posts and pages.
+  - name: unsplash
+    label: Unsplash photos
+    input: assets/img/unsplash
+    output: /assets/img/unsplash
   - name: portfolio
     label: Portfolio images
     input: assets/img/masonry-portfolio
@@ -45,7 +52,7 @@ content:
         label: Cover image
         type: image
         options:
-          media: blog
+          media: images
       - name: image_alt
         label: Cover image description
         description: A short description of the photo, for screen readers and Google.

@@ -23,6 +23,8 @@ Each page starts with a short `---` block (front matter) giving its title; the s
 2. Allow it access to this repository, then open it and pick the branch the live site builds from.
 3. Under **Blog posts**, click **Add an entry**, write the post, add a cover image, and switch on **Published** when it's ready. Saving commits the post, and GitHub Pages rebuilds the site in a minute or two.
 
+For a cover image, browse to the **unsplash** folder to use a saved photo, or open the **blog** folder and upload a new one (resize to about 1600px wide first). New royalty-free photos you want to keep for later can be uploaded under **Media → Unsplash photos**.
+
 Posts with **Published** off are drafts: they're saved but don't appear on the site. Services and Portfolio can be edited in Pages CMS too. Its settings live in `.pages.yml`.
 
 ## Turning on the contact form
